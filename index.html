@@ -1,2111 +1,412 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Harini Rajendiran | AI & Data Science</title>
-
-<meta
-  name="description"
-  content="Harini Rajendiran — B.Tech AI & Data Science student building AI, machine learning and web development projects."
->
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<style>
-
-/* =========================================================
-   GLOBAL
-========================================================= */
-
-:root{
-    --bg:#07090d;
-    --bg-soft:#0d1118;
-    --card:#111722;
-    --card-hover:#151d2a;
-
-    --text:#f5f7fa;
-    --muted:#9ba6b5;
-
-    --green:#54e1b2;
-    --blue:#65a9ff;
-    --purple:#a98cff;
-    --orange:#ff9b71;
-
-    --border:rgba(255,255,255,.09);
-
-    --max:1100px;
-}
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-}
-
-html{
-    scroll-behavior:smooth;
-}
-
-body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:"DM Sans",sans-serif;
-    line-height:1.6;
-    overflow-x:hidden;
-}
-
-a{
-    color:inherit;
-    text-decoration:none;
-}
-
-button{
-    font-family:inherit;
-}
-
-.container{
-    width:min(var(--max), calc(100% - 40px));
-    margin:auto;
-}
-
-
-/* =========================================================
-   BACKGROUND
-========================================================= */
-
-body::before{
-    content:"";
-    position:fixed;
-    width:600px;
-    height:600px;
-
-    background:
-        radial-gradient(
-            circle,
-            rgba(84,225,178,.12),
-            transparent 65%
-        );
-
-    top:-250px;
-    left:-200px;
-
-    pointer-events:none;
-    z-index:-2;
-}
-
-body::after{
-    content:"";
-    position:fixed;
-    width:600px;
-    height:600px;
-
-    background:
-        radial-gradient(
-            circle,
-            rgba(169,140,255,.11),
-            transparent 65%
-        );
-
-    bottom:-300px;
-    right:-200px;
-
-    pointer-events:none;
-    z-index:-2;
-}
-
-
-/* =========================================================
-   SCROLL BAR
-========================================================= */
-
-#progress{
-    position:fixed;
-    top:0;
-    left:0;
-
-    height:3px;
-    width:0%;
-
-    background:
-        linear-gradient(
-            90deg,
-            var(--green),
-            var(--blue),
-            var(--purple)
-        );
-
-    z-index:9999;
-}
-
-
-/* =========================================================
-   NAVBAR
-========================================================= */
-
-nav{
-    position:sticky;
-    top:0;
-    z-index:1000;
-
-    background:rgba(7,9,13,.75);
-    backdrop-filter:blur(18px);
-
-    border-bottom:1px solid var(--border);
-}
-
-.nav-inner{
-    height:72px;
-
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-}
-
-.logo{
-    font-family:"Space Grotesk",sans-serif;
-    font-size:1.05rem;
-    font-weight:700;
-
-    letter-spacing:-.03em;
-}
-
-.logo span{
-    color:var(--green);
-}
-
-.nav-links{
-    display:flex;
-    align-items:center;
-    gap:30px;
-
-    list-style:none;
-}
-
-.nav-links a{
-    color:var(--muted);
-    font-size:.9rem;
-
-    transition:.25s ease;
-}
-
-.nav-links a:hover{
-    color:var(--text);
-}
-
-@media(max-width:700px){
-
-    .nav-links{
-        gap:14px;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101311">
+  <meta name="description" content="Harini Rajendiran — B.Tech Artificial Intelligence and Data Science student building machine-learning applications, AI products and thoughtful web experiences.">
+  <meta property="og:title" content="Harini Rajendiran | AI, ML & Web Development">
+  <meta property="og:description" content="Explore selected AI, machine-learning and web development projects by Harini Rajendiran.">
+  <meta property="og:type" content="website">
+  <title>Harini Rajendiran — AI & Web Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #101311;
+      --surface: #171c19;
+      --surface-2: #1d2420;
+      --text: #f2f1e9;
+      --muted: #a7afa7;
+      --soft: #778179;
+      --line: rgba(239, 241, 231, .12);
+      --accent: #c8d6a5;
+      --accent-2: #e6c89a;
+      --max: 1160px;
+      --radius: 18px;
     }
-
-    .nav-links a{
-        font-size:.78rem;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
     }
-}
-
-
-/* =========================================================
-   HERO
-========================================================= */
-
-.hero{
-    min-height:calc(100vh - 72px);
-
-    display:flex;
-    align-items:center;
-
-    padding:90px 0;
-}
-
-.hero-grid{
-    display:grid;
-    grid-template-columns:1.3fr .7fr;
-
-    gap:70px;
-    align-items:center;
-}
-
-@media(max-width:800px){
-
-    .hero-grid{
-        grid-template-columns:1fr;
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+      background: radial-gradient(ellipse at 15% 8%, rgba(153, 177, 129, .10), transparent 34%),
+                  radial-gradient(ellipse at 90% 38%, rgba(188, 155, 111, .08), transparent 30%);
     }
-}
-
-.badge{
-    display:inline-flex;
-    align-items:center;
-    gap:9px;
-
-    padding:7px 13px;
-
-    border:1px solid rgba(84,225,178,.25);
-    border-radius:100px;
-
-    background:rgba(84,225,178,.06);
-
-    color:var(--green);
-
-    font-size:.78rem;
-    font-weight:600;
-
-    margin-bottom:24px;
-}
-
-.status-dot{
-    width:7px;
-    height:7px;
-
-    border-radius:50%;
-
-    background:var(--green);
-
-    box-shadow:
-        0 0 12px var(--green);
-
-    animation:pulse 2s infinite;
-}
-
-@keyframes pulse{
-
-    0%,100%{
-        opacity:1;
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+    .mono, .eyebrow, .nav-index, .project-kicker, .footer-note {
+      font-family: "DM Mono", monospace;
+      letter-spacing: .08em;
+      text-transform: uppercase;
     }
-
-    50%{
-        opacity:.35;
+    .topline { height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent-2), #8fae9b); }
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(16, 19, 17, .86); backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
     }
-}
-
-.hero h1{
-    font-family:"Space Grotesk",sans-serif;
-
-    font-size:
-        clamp(
-            3rem,
-            7vw,
-            5.7rem
-        );
-
-    line-height:.98;
-
-    letter-spacing:-.065em;
-
-    max-width:850px;
-
-    margin-bottom:28px;
-}
-
-.gradient-text{
-    background:
-        linear-gradient(
-            100deg,
-            var(--green),
-            var(--blue),
-            var(--purple)
-        );
-
-    -webkit-background-clip:text;
-    background-clip:text;
-
-    color:transparent;
-}
-
-.hero-description{
-    color:var(--muted);
-
-    max-width:620px;
-
-    font-size:1.05rem;
-
-    line-height:1.8;
-
-    margin-bottom:34px;
-}
-
-.hero-buttons{
-    display:flex;
-    flex-wrap:wrap;
-    gap:13px;
-}
-
-.btn{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-
-    padding:13px 21px;
-
-    border-radius:8px;
-
-    font-size:.88rem;
-    font-weight:600;
-
-    transition:
-        transform .25s ease,
-        background .25s ease,
-        border-color .25s ease;
-}
-
-.btn:hover{
-    transform:translateY(-3px);
-}
-
-.btn-primary{
-    background:var(--green);
-    color:#06100d;
-}
-
-.btn-primary:hover{
-    background:#72edc4;
-}
-
-.btn-outline{
-    border:1px solid var(--border);
-    background:rgba(255,255,255,.025);
-}
-
-.btn-outline:hover{
-    border-color:rgba(255,255,255,.25);
-    background:rgba(255,255,255,.06);
-}
-
-
-/* =========================================================
-   HERO CARD
-========================================================= */
-
-.hero-card{
-    position:relative;
-
-    padding:30px;
-
-    border:1px solid var(--border);
-
-    border-radius:20px;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(255,255,255,.06),
-            rgba(255,255,255,.015)
-        );
-
-    box-shadow:
-        0 30px 100px rgba(0,0,0,.35);
-
-    overflow:hidden;
-}
-
-.hero-card::before{
-    content:"";
-
-    position:absolute;
-
-    width:220px;
-    height:220px;
-
-    border-radius:50%;
-
-    background:var(--purple);
-
-    filter:blur(100px);
-
-    opacity:.15;
-
-    top:-100px;
-    right:-80px;
-}
-
-.code-window{
-    position:relative;
-    z-index:1;
-}
-
-.window-top{
-    display:flex;
-    gap:7px;
-
-    margin-bottom:25px;
-}
-
-.window-dot{
-    width:9px;
-    height:9px;
-
-    border-radius:50%;
-
-    background:#555;
-}
-
-.code-line{
-    font-family:"Space Grotesk",sans-serif;
-
-    font-size:.85rem;
-
-    margin:13px 0;
-
-    color:#b7c0cd;
-}
-
-.code-green{
-    color:var(--green);
-}
-
-.code-blue{
-    color:var(--blue);
-}
-
-.code-purple{
-    color:var(--purple);
-}
-
-.code-orange{
-    color:var(--orange);
-}
-
-
-/* =========================================================
-   SECTION
-========================================================= */
-
-section{
-    padding:110px 0;
-}
-
-.section-label{
-    color:var(--green);
-
-    font-family:"Space Grotesk",sans-serif;
-
-    font-size:.75rem;
-    font-weight:700;
-
-    text-transform:uppercase;
-
-    letter-spacing:.13em;
-
-    margin-bottom:13px;
-}
-
-.section-title{
-    font-family:"Space Grotesk",sans-serif;
-
-    font-size:
-        clamp(
-            2rem,
-            4vw,
-            3.1rem
-        );
-
-    letter-spacing:-.045em;
-
-    line-height:1.05;
-
-    margin-bottom:18px;
-}
-
-.section-description{
-    color:var(--muted);
-
-    max-width:650px;
-
-    font-size:.98rem;
-}
-
-
-/* =========================================================
-   ABOUT
-========================================================= */
-
-.about-grid{
-    display:grid;
-
-    grid-template-columns:1fr 1fr;
-
-    gap:60px;
-
-    align-items:start;
-}
-
-@media(max-width:750px){
-
-    .about-grid{
-        grid-template-columns:1fr;
+    .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font: 800 1.05rem "Manrope", sans-serif; letter-spacing: -.06em; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 30px; list-style: none; }
+    .nav-links a { color: var(--muted); font-size: .88rem; transition: color .2s; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--accent); }
+    .nav-cta { border: 1px solid rgba(200,214,165,.45); padding: 9px 15px; border-radius: 999px; color: var(--accent) !important; }
+    .menu-toggle { display: none; border: 1px solid var(--line); color: var(--text); background: transparent; border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+    .hero { min-height: 690px; display: grid; align-items: center; padding: 112px 0 104px; }
+    .hero-grid { display: grid; grid-template-columns: 1.35fr .65fr; align-items: center; gap: 70px; }
+    .eyebrow { color: var(--accent); font-size: .72rem; margin-bottom: 25px; }
+    .availability { display: inline-flex; align-items: center; gap: 9px; color: var(--muted); font-size: .82rem; margin-bottom: 26px; }
+    .availability::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px rgba(200,214,165,.7); }
+    h1, h2, h3 { font-family: "Manrope", sans-serif; }
+    h1 { max-width: 760px; font-size: clamp(3.4rem, 7.4vw, 6.6rem); line-height: .99; letter-spacing: -.075em; font-weight: 600; }
+    h1 em { color: var(--accent); font-style: normal; }
+    .hero-copy { max-width: 650px; color: var(--muted); font-size: 1.08rem; line-height: 1.9; margin: 29px 0 34px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 19px; border-radius: 999px; font-weight: 700; font-size: .88rem; transition: transform .2s, background .2s, border-color .2s; }
+    .button:hover { transform: translateY(-3px); }
+    .button-primary { background: var(--accent); color: #172018; }
+    .button-primary:hover { background: #d9e4bd; }
+    .button-ghost { border: 1px solid var(--line); color: var(--text); }
+    .button-ghost:hover { border-color: var(--accent); }
+    .hero-aside { border: 1px solid var(--line); background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.012)); border-radius: 24px; padding: 28px; position: relative; overflow: hidden; }
+    .hero-aside::after { content: ""; position: absolute; width: 190px; height: 190px; border-radius: 50%; background: rgba(200,214,165,.12); filter: blur(65px); right: -80px; top: -80px; }
+    .aside-label { color: var(--soft); font: .68rem "DM Mono", monospace; letter-spacing: .12em; text-transform: uppercase; }
+    .monogram { width: 76px; height: 76px; display: grid; place-items: center; border: 1px solid rgba(200,214,165,.5); border-radius: 22px; color: var(--accent); font: 600 2rem "Manrope", sans-serif; margin: 28px 0; background: rgba(200,214,165,.06); }
+    .aside-name { font: 600 1.22rem "Manrope", sans-serif; letter-spacing: -.04em; }
+    .aside-role { color: var(--muted); font-size: .9rem; margin-top: 7px; }
+    .aside-rule { border: 0; border-top: 1px solid var(--line); margin: 24px 0 18px; }
+    .aside-meta { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: .82rem; padding: 7px 0; }
+    .aside-meta strong { color: var(--text); font-weight: 500; text-align: right; }
+    .section { padding: 104px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 35px; margin-bottom: 48px; }
+    .section-number { color: var(--accent); font: .72rem "DM Mono", monospace; letter-spacing: .12em; margin-bottom: 13px; }
+    .section-title { font-size: clamp(2.25rem, 4.7vw, 3.8rem); letter-spacing: -.065em; line-height: 1.05; font-weight: 600; }
+    .section-intro { max-width: 420px; color: var(--muted); font-size: .96rem; }
+    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 80px; }
+    .about-heading { font: 500 clamp(1.5rem, 2.7vw, 2.2rem)/1.3 "Manrope", sans-serif; letter-spacing: -.045em; }
+    .about-text { color: var(--muted); font-size: 1rem; }
+    .about-text p + p { margin-top: 18px; }
+    .about-text strong { color: var(--text); font-weight: 600; }
+    .interest-line { color: var(--accent); border-left: 2px solid var(--accent); padding-left: 17px; margin-top: 25px !important; }
+    .skill-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 54px; }
+    .skill-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 23px; }
+    .skill-card h3 { font-size: .96rem; margin-bottom: 15px; font-weight: 600; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill { border: 1px solid rgba(255,255,255,.10); border-radius: 999px; padding: 6px 10px; color: var(--muted); font-size: .76rem; }
+    .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .project-card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; min-height: 100%; transition: transform .25s, border-color .25s; }
+    .project-card:hover { transform: translateY(-5px); border-color: rgba(200,214,165,.42); }
+    .project-art { min-height: 185px; padding: 22px; display: flex; align-items: end; justify-content: space-between; position: relative; overflow: hidden; }
+    .project-art::before, .project-art::after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.17); border-radius: 50%; }
+    .project-art::before { width: 230px; height: 230px; right: -30px; top: -105px; }
+    .project-art::after { width: 155px; height: 155px; right: 8px; top: -68px; }
+    .art-playbook { background: linear-gradient(130deg, #39483b, #1d2922 70%); }
+    .art-fashion { background: linear-gradient(130deg, #6e4d58, #33272e 75%); }
+    .art-tomato { background: linear-gradient(130deg, #74473d, #352b28 75%); }
+    .art-board { background: linear-gradient(130deg, #3e4c60, #202b38 75%); }
+    .art-kessel { background: linear-gradient(130deg, #78654d, #332e25 75%); }
+    .art-vision { background: linear-gradient(130deg, #4c4b70, #29283c 75%); }
+    .art-index { position: relative; z-index: 1; color: rgba(255,255,255,.76); font: .7rem "DM Mono", monospace; letter-spacing: .12em; }
+    .art-word { position: relative; z-index: 1; font: 600 clamp(1.5rem, 3vw, 2.3rem) "Manrope", sans-serif; letter-spacing: -.06em; }
+    .project-body { padding: 26px; display: flex; flex-direction: column; flex: 1; }
+    .project-kicker { color: var(--accent); font-size: .65rem; margin-bottom: 11px; }
+    .project-body h3 { font-size: 1.38rem; letter-spacing: -.045em; margin-bottom: 11px; }
+    .project-body p { color: var(--muted); font-size: .9rem; line-height: 1.8; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 19px 0 23px; }
+    .project-tag { color: #c1c8be; background: rgba(255,255,255,.045); border: 1px solid var(--line); border-radius: 999px; padding: 5px 9px; font-size: .68rem; }
+    .project-links { display: flex; gap: 18px; flex-wrap: wrap; margin-top: auto; padding-top: 3px; }
+    .project-links a { color: var(--accent); font-size: .82rem; font-weight: 700; }
+    .project-links a:hover { color: var(--accent-2); }
+    .note { color: var(--soft); font-size: .78rem; margin-top: 13px; }
+    .journey-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .journey-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+    .journey-card .mono { color: var(--accent); font-size: .66rem; }
+    .journey-card h3 { font-size: 1.08rem; margin: 12px 0 7px; }
+    .journey-card p { color: var(--muted); font-size: .88rem; }
+    .journey-card.wide { grid-column: 1 / -1; }
+    .contact-panel { border: 1px solid rgba(200,214,165,.25); border-radius: 24px; padding: clamp(28px, 6vw, 64px); background: linear-gradient(135deg, rgba(200,214,165,.09), rgba(255,255,255,.02)); display: flex; align-items: end; justify-content: space-between; gap: 40px; }
+    .contact-panel h2 { max-width: 650px; font-size: clamp(2.2rem, 5vw, 4.3rem); line-height: 1.04; letter-spacing: -.07em; }
+    .contact-panel p { color: var(--muted); max-width: 520px; margin-top: 18px; }
+    .contact-actions { display: flex; flex-direction: column; gap: 11px; flex-shrink: 0; }
+    footer { border-top: 1px solid var(--line); padding: 27px 0; color: var(--soft); font-size: .78rem; }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .footer-note { font-size: .63rem; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 42px; }
+      .hero { min-height: auto; padding: 88px 0; }
+      .hero-aside { max-width: 520px; }
+      .about-grid { grid-template-columns: 1fr; gap: 24px; }
+      .section-head { display: block; }
+      .section-intro { margin-top: 18px; }
+      .contact-panel { align-items: start; flex-direction: column; }
+      .contact-actions { flex-direction: row; flex-wrap: wrap; }
     }
-}
-
-.about-text{
-    color:#c0c8d3;
-
-    font-size:1rem;
-
-    line-height:1.9;
-}
-
-.about-text p{
-    margin-bottom:20px;
-}
-
-.about-highlight{
-    border-left:2px solid var(--green);
-
-    padding-left:20px;
-
-    color:#dce2ea;
-}
-
-
-/* =========================================================
-   SKILLS
-========================================================= */
-
-.skills{
-    display:flex;
-
-    flex-wrap:wrap;
-
-    gap:10px;
-}
-
-.skill{
-    padding:9px 14px;
-
-    border:1px solid var(--border);
-
-    border-radius:7px;
-
-    background:rgba(255,255,255,.025);
-
-    color:#c5ccd6;
-
-    font-size:.8rem;
-
-    transition:.25s ease;
-}
-
-.skill:hover{
-    border-color:var(--green);
-
-    color:var(--green);
-
-    transform:translateY(-3px);
-}
-
-
-/* =========================================================
-   FOCUS CARDS
-========================================================= */
-
-.focus-grid{
-    display:grid;
-
-    grid-template-columns:
-        repeat(3,1fr);
-
-    gap:18px;
-
-    margin-top:45px;
-}
-
-@media(max-width:850px){
-
-    .focus-grid{
-        grid-template-columns:1fr;
+    @media (max-width: 650px) {
+      .container { width: min(var(--max), calc(100% - 32px)); }
+      .nav { height: 68px; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 18px 22px 24px; background: #141916; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 0; }
+      .nav-links.open { display: flex; }
+      .nav-links li a { display: block; padding: 11px 0; }
+      .nav-cta { display: inline-block !important; text-align: center; margin-top: 8px; }
+      .hero { padding: 76px 0 82px; }
+      h1 { font-size: clamp(3.15rem, 15vw, 5rem); }
+      .hero-copy { font-size: .98rem; }
+      .section { padding: 78px 0; }
+      .skill-groups, .projects-grid, .journey-grid { grid-template-columns: 1fr; }
+      .journey-card.wide { grid-column: auto; }
+      .project-art { min-height: 155px; }
+      .project-body { padding: 22px; }
+      .footer-inner { flex-direction: column; }
     }
-}
-
-.focus-card{
-    padding:30px;
-
-    border:1px solid var(--border);
-
-    border-radius:14px;
-
-    background:var(--card);
-
-    transition:
-        transform .3s ease,
-        border-color .3s ease,
-        background .3s ease;
-}
-
-.focus-card:hover{
-    transform:translateY(-8px);
-
-    border-color:
-        rgba(84,225,178,.35);
-
-    background:var(--card-hover);
-}
-
-.focus-number{
-    font-family:"Space Grotesk",sans-serif;
-
-    color:#5d6878;
-
-    font-size:.75rem;
-
-    margin-bottom:30px;
-}
-
-.focus-icon{
-    font-size:1.8rem;
-
-    margin-bottom:18px;
-}
-
-.focus-card h3{
-    font-family:"Space Grotesk",sans-serif;
-
-    font-size:1.25rem;
-
-    margin-bottom:12px;
-}
-
-.focus-card p{
-    color:var(--muted);
-
-    font-size:.88rem;
-
-    line-height:1.7;
-
-    margin-bottom:20px;
-}
-
-.focus-tags{
-    display:flex;
-
-    flex-wrap:wrap;
-
-    gap:6px;
-}
-
-.focus-tags span{
-    font-size:.7rem;
-
-    padding:4px 8px;
-
-    border-radius:4px;
-
-    background:rgba(255,255,255,.05);
-
-    color:#8e99a8;
-}
-
-
-/* =========================================================
-   PROJECTS
-========================================================= */
-
-.projects{
-    margin-top:45px;
-
-    display:grid;
-
-    gap:20px;
-}
-
-.project{
-    display:grid;
-
-    grid-template-columns:.75fr 1.25fr;
-
-    border:1px solid var(--border);
-
-    border-radius:16px;
-
-    overflow:hidden;
-
-    background:var(--card);
-
-    transition:
-        transform .3s ease,
-        border-color .3s ease,
-        box-shadow .3s ease;
-}
-
-@media(max-width:750px){
-
-    .project{
-        grid-template-columns:1fr;
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
     }
-}
-
-.project:hover{
-    transform:translateY(-6px);
-
-    border-color:
-        rgba(255,255,255,.18);
-
-    box-shadow:
-        0 25px 80px rgba(0,0,0,.3);
-}
-
-.project-visual{
-    min-height:280px;
-
-    display:flex;
-
-    align-items:center;
-    justify-content:center;
-
-    padding:30px;
-
-    position:relative;
-
-    overflow:hidden;
-}
-
-.project-visual.kessel{
-    background:
-        radial-gradient(
-            circle at 30% 30%,
-            rgba(84,225,178,.28),
-            transparent 55%
-        ),
-        linear-gradient(
-            145deg,
-            #12201d,
-            #0d1118
-        );
-}
-
-.project-visual.tomato{
-    background:
-        radial-gradient(
-            circle at 70% 30%,
-            rgba(255,100,80,.28),
-            transparent 55%
-        ),
-        linear-gradient(
-            145deg,
-            #241513,
-            #0d1118
-        );
-}
-
-.project-icon{
-    font-size:5rem;
-
-    filter:
-        drop-shadow(
-            0 20px 30px rgba(0,0,0,.4)
-        );
-
-    transition:
-        transform .4s ease;
-}
-
-.project:hover .project-icon{
-    transform:
-        scale(1.12)
-        rotate(-4deg);
-}
-
-.project-content{
-    padding:36px;
-}
-
-.project-type{
-    font-family:"Space Grotesk",sans-serif;
-
-    font-size:.7rem;
-
-    text-transform:uppercase;
-
-    letter-spacing:.12em;
-
-    color:var(--green);
-
-    margin-bottom:12px;
-}
-
-.project-content h3{
-    font-family:"Space Grotesk",sans-serif;
-
-    font-size:1.65rem;
-
-    letter-spacing:-.035em;
-
-    margin-bottom:14px;
-}
-
-.project-content p{
-    color:var(--muted);
-
-    font-size:.9rem;
-
-    line-height:1.75;
-
-    margin-bottom:20px;
-}
-
-.project-tags{
-    display:flex;
-
-    flex-wrap:wrap;
-
-    gap:7px;
-
-    margin-bottom:25px;
-}
-
-.project-tag{
-    border:1px solid var(--border);
-
-    background:rgba(255,255,255,.035);
-
-    padding:5px 9px;
-
-    border-radius:5px;
-
-    font-size:.7rem;
-
-    color:#aeb7c4;
-}
-
-.project-buttons{
-    display:flex;
-
-    flex-wrap:wrap;
-
-    gap:10px;
-}
-
-.project-button{
-    display:inline-flex;
-
-    padding:10px 14px;
-
-    border-radius:6px;
-
-    font-size:.78rem;
-
-    font-weight:600;
-
-    border:1px solid var(--border);
-
-    transition:.25s ease;
-}
-
-.project-button.live{
-    background:var(--green);
-
-    color:#06100d;
-
-    border-color:var(--green);
-}
-
-.project-button:hover{
-    transform:translateY(-2px);
-}
-
-
-/* =========================================================
-   PROJECT STATS
-========================================================= */
-
-.stats{
-    display:grid;
-
-    grid-template-columns:
-        repeat(3,1fr);
-
-    gap:15px;
-
-    margin-top:35px;
-}
-
-@media(max-width:650px){
-
-    .stats{
-        grid-template-columns:1fr;
-    }
-}
-
-.stat{
-    padding:22px;
-
-    border:1px solid var(--border);
-
-    border-radius:10px;
-
-    background:rgba(255,255,255,.025);
-}
-
-.stat strong{
-    display:block;
-
-    font-family:"Space Grotesk",sans-serif;
-
-    font-size:1.7rem;
-
-    color:var(--green);
-}
-
-.stat span{
-    color:var(--muted);
-
-    font-size:.78rem;
-}
-
-
-/* =========================================================
-   EDUCATION
-========================================================= */
-
-.timeline{
-    margin-top:45px;
-
-    border-left:1px solid var(--border);
-
-    padding-left:30px;
-}
-
-.timeline-item{
-    position:relative;
-
-    padding-bottom:45px;
-}
-
-.timeline-item::before{
-    content:"";
-
-    position:absolute;
-
-    left:-36px;
-    top:5px;
-
-    width:10px;
-    height:10px;
-
-    border-radius:50%;
-
-    background:var(--green);
-
-    box-shadow:
-        0 0 15px rgba(84,225,178,.6);
-}
-
-.timeline-date{
-    color:var(--green);
-
-    font-family:"Space Grotesk",sans-serif;
-
-    font-size:.75rem;
-
-    margin-bottom:7px;
-}
-
-.timeline-item h3{
-    font-family:"Space Grotesk",sans-serif;
-
-    font-size:1.15rem;
-
-    margin-bottom:5px;
-}
-
-.timeline-item p{
-    color:var(--muted);
-
-    font-size:.88rem;
-}
-
-
-/* =========================================================
-   CONTACT
-========================================================= */
-
-.contact{
-    text-align:center;
-
-    padding:120px 0;
-}
-
-.contact .section-description{
-    margin:0 auto 30px;
-}
-
-.contact-buttons{
-    display:flex;
-
-    justify-content:center;
-
-    flex-wrap:wrap;
-
-    gap:12px;
-}
-
-
-/* =========================================================
-   FOOTER
-========================================================= */
-
-footer{
-    border-top:1px solid var(--border);
-
-    padding:30px 0;
-
-    color:#697585;
-
-    font-size:.78rem;
-}
-
-.footer-inner{
-    display:flex;
-
-    justify-content:space-between;
-
-    gap:20px;
-
-    flex-wrap:wrap;
-}
-
-
-/* =========================================================
-   REVEAL
-========================================================= */
-
-.reveal{
-    opacity:0;
-
-    transform:translateY(30px);
-
-    transition:
-        opacity .8s ease,
-        transform .8s ease;
-}
-
-.reveal.show{
-    opacity:1;
-
-    transform:translateY(0);
-}
-
-
-/* =========================================================
-   MOBILE
-========================================================= */
-
-@media(max-width:600px){
-
-    .container{
-        width:min(
-            100% - 28px,
-            var(--max)
-        );
-    }
-
-    section{
-        padding:80px 0;
-    }
-
-    .hero{
-        padding:70px 0;
-    }
-
-    .hero h1{
-        font-size:3rem;
-    }
-
-    .hero-card{
-        padding:22px;
-    }
-
-    .project-content{
-        padding:26px;
-    }
-
-}
-
-</style>
+  </style>
 </head>
-
-
 <body>
+  <div class="topline"></div>
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Harini Rajendiran home">HARINI<span>.</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Capabilities</a></li>
+        <li><a href="#projects">Selected work</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a class="nav-cta" href="#contact">Let's connect ↗</a></li>
+      </ul>
+    </nav>
+  </header>
 
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Portfolio · 2026 · Puducherry, India</p>
+          <p class="availability">Learning, building and open to meaningful opportunities</p>
+          <h1>Ideas into<br><em>intelligent</em><br>experiences.</h1>
+          <p class="hero-copy">I'm Harini Rajendiran, an Artificial Intelligence and Data Science student who enjoys building practical things with code — from machine-learning prototypes and AI-powered tools to thoughtful web experiences.</p>
+          <div class="actions">
+            <a class="button button-primary" href="#projects">Explore selected work <span aria-hidden="true">↗</span></a>
+            <a class="button button-ghost" href="https://github.com/kumarimadhana664-create" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a>
+          </div>
+        </div>
+        <aside class="hero-aside" aria-label="Profile summary">
+          <p class="aside-label">A little about me</p>
+          <div class="monogram" aria-hidden="true">HR</div>
+          <p class="aside-name">Harini Rajendiran</p>
+          <p class="aside-role">B.Tech · Artificial Intelligence & Data Science</p>
+          <hr class="aside-rule">
+          <div class="aside-meta"><span>Currently</span><strong>Second-year student</strong></div>
+          <div class="aside-meta"><span>College</span><strong>SMVEC</strong></div>
+          <div class="aside-meta"><span>Interests</span><strong>AI · ML · Web</strong></div>
+          <div class="aside-meta"><span>Based in</span><strong>Puducherry, India</strong></div>
+        </aside>
+      </div>
+    </section>
 
-<div id="progress"></div>
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head">
+          <div><p class="section-number">01 / About</p><h2 class="section-title">Curiosity, made<br>practical.</h2></div>
+          <p class="section-intro">A student developer exploring the space between intelligent systems, useful software and clear design.</p>
+        </div>
+        <div class="about-grid">
+          <h3 class="about-heading">I learn by building, testing and improving real projects.</h3>
+          <div class="about-text">
+            <p>I'm pursuing a <strong>B.Tech in Artificial Intelligence and Data Science</strong> at <strong>Sri Manakula Vinayagar Engineering College</strong>. I enjoy taking an idea from a rough concept to a working application, learning the tools and problem-solving steps along the way.</p>
+            <p>My project work includes machine-learning prediction, AI-assisted business workflows, digital products and responsive websites. I've worked on both individual and team-based projects and continue to strengthen my foundations in programming and software development.</p>
+            <p class="interest-line">My long-term interests include AI engineering, machine learning, cloud technologies and the intersection of AI with semiconductor systems.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div><p class="section-number">02 / Capabilities</p><h2 class="section-title">Tools I work with.</h2></div>
+          <p class="section-intro">A growing toolkit across frontend development, Python applications, data work and machine learning.</p>
+        </div>
+        <div class="skill-groups">
+          <article class="skill-card"><h3>Programming & frontend</h3><div class="skill-list"><span class="skill">Python</span><span class="skill">JavaScript</span><span class="skill">HTML5</span><span class="skill">CSS3</span><span class="skill">Tailwind CSS</span></div></article>
+          <article class="skill-card"><h3>Backend & databases</h3><div class="skill-list"><span class="skill">Flask</span><span class="skill">MySQL</span><span class="skill">SQL</span><span class="skill">REST APIs</span></div></article>
+          <article class="skill-card"><h3>AI, ML & data</h3><div class="skill-list"><span class="skill">scikit-learn</span><span class="skill">Pandas</span><span class="skill">NumPy</span><span class="skill">Machine Learning</span><span class="skill">Ollama</span></div></article>
+          <article class="skill-card"><h3>Tools & workflow</h3><div class="skill-list"><span class="skill">Git</span><span class="skill">GitHub</span><span class="skill">VS Code</span><span class="skill">Jupyter</span></div></article>
+          <article class="skill-card"><h3>Areas of practice</h3><div class="skill-list"><span class="skill">Responsive UI</span><span class="skill">Model training</span><span class="skill">Data preparation</span><span class="skill">AI workflows</span></div></article>
+          <article class="skill-card"><h3>Currently exploring</h3><div class="skill-list"><span class="skill">AI engineering</span><span class="skill">Cloud computing</span><span class="skill">AI + semiconductors</span></div></article>
+        </div>
+      </div>
+    </section>
 
-<!-- ========================================================
-     NAVIGATION
-======================================================== -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div><p class="section-number">03 / Selected work</p><h2 class="section-title">Projects with purpose.</h2></div>
+          <p class="section-intro">A selection of projects across AI, machine learning, digital products and web development. Each card links to its live experience or source code.</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card reveal">
+            <div class="project-art art-playbook"><span class="art-index">01 / DIGITAL PRODUCT</span><span class="art-word">AI Playbook</span></div>
+            <div class="project-body">
+              <p class="project-kicker">Digital product · Full-stack web</p>
+              <h3>Student AI Playbook</h3>
+              <p>A storefront concept for a student-focused AI eBook, with product previews, a download flow, checkout integration hooks and owner tools for basic store and order management.</p>
+              <div class="project-tags"><span class="project-tag">HTML</span><span class="project-tag">CSS</span><span class="project-tag">JavaScript</span><span class="project-tag">Node.js</span><span class="project-tag">Vercel</span></div>
+              <div class="project-links"><a href="https://student-ai-playbook.vercel.app/" target="_blank" rel="noopener noreferrer">Live website ↗</a><a href="https://github.com/kumarimadhana664-create/student-ai-playbook" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
+              <p class="note">Includes a demo checkout flow; real payment processing requires production configuration and verification.</p>
+            </div>
+          </article>
 
-<nav>
+          <article class="project-card reveal">
+            <div class="project-art art-fashion"><span class="art-index">02 / E-COMMERCE</span><span class="art-word">Fashion.co</span></div>
+            <div class="project-body">
+              <p class="project-kicker">Web application · E-commerce</p>
+              <h3>Fashion.co</h3>
+              <p>An editorial-style fashion storefront with category and offers pages, user registration and login, contact submissions and newsletter subscriptions backed by a database.</p>
+              <div class="project-tags"><span class="project-tag">HTML</span><span class="project-tag">CSS</span><span class="project-tag">JavaScript</span><span class="project-tag">Tailwind CSS</span><span class="project-tag">Flask</span><span class="project-tag">MySQL</span></div>
+              <div class="project-links"><a href="https://fashion-co.onrender.com" target="_blank" rel="noopener noreferrer">Live website ↗</a><a href="https://github.com/kumarimadhana664-create/my-website" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
+            </div>
+          </article>
 
-<div class="container nav-inner">
+          <article class="project-card reveal">
+            <div class="project-art art-tomato"><span class="art-index">03 / MACHINE LEARNING</span><span class="art-word">TomatoFresh AI</span></div>
+            <div class="project-body">
+              <p class="project-kicker">AI · Machine learning · Prediction</p>
+              <h3>TomatoFresh AI</h3>
+              <p>A machine-learning web application that estimates tomato freshness from storage and quality inputs. A trained Random Forest classifier is served through a Flask interface.</p>
+              <div class="project-tags"><span class="project-tag">Python</span><span class="project-tag">scikit-learn</span><span class="project-tag">Pandas</span><span class="project-tag">Flask</span><span class="project-tag">HTML/CSS</span></div>
+              <div class="project-links"><a href="https://tomatofresh-ai-1.onrender.com" target="_blank" rel="noopener noreferrer">Live application ↗</a><a href="https://github.com/kumarimadhana664-create/TomatoFresh-AI" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
+              <p class="note">An educational freshness-estimation prototype, not a food-safety guarantee.</p>
+            </div>
+          </article>
 
-    <a href="#" class="logo">
-        Harini<span>.</span>
-    </a>
+          <article class="project-card reveal">
+            <div class="project-art art-board"><span class="art-index">04 / MULTI-AGENT AI</span><span class="art-word">BoardMind AI</span></div>
+            <div class="project-body">
+              <p class="project-kicker">AI application · Decision support</p>
+              <h3>BoardMind AI</h3>
+              <p>A multi-agent business decision-support project that explores questions through executive perspectives such as CEO, CFO, Sales and HR, then combines the responses into a board-style recommendation.</p>
+              <div class="project-tags"><span class="project-tag">Python</span><span class="project-tag">Flask</span><span class="project-tag">Ollama</span><span class="project-tag">LLM workflows</span><span class="project-tag">Machine learning</span></div>
+              <div class="project-links"><a href="https://github.com/kumarimadhana664-create/BoardMind-AI" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
+              <p class="note">Currently documented for local use with Ollama; no public live demo is listed.</p>
+            </div>
+          </article>
 
-    <ul class="nav-links">
+          <article class="project-card reveal">
+            <div class="project-art art-kessel"><span class="art-index">05 / FRONTEND DESIGN</span><span class="art-word">Kessel & Finch</span></div>
+            <div class="project-body">
+              <p class="project-kicker">Website concept · Frontend</p>
+              <h3>Kessel & Finch</h3>
+              <p>A responsive, editorial-style website concept for a specialty pour-over coffee bar, featuring coffee origins, a brewing-process section and visitor information.</p>
+              <div class="project-tags"><span class="project-tag">HTML5</span><span class="project-tag">CSS3</span><span class="project-tag">Responsive design</span><span class="project-tag">Google Fonts</span></div>
+              <div class="project-links"><a href="https://kessel.onrender.com" target="_blank" rel="noopener noreferrer">Live website ↗</a><a href="https://github.com/kumarimadhana664-create/kessel" target="_blank" rel="noopener noreferrer">Source code ↗</a></div>
+            </div>
+          </article>
 
-        <li>
-            <a href="#about">About</a>
-        </li>
+          <article class="project-card reveal">
+            <div class="project-art art-vision"><span class="art-index">06 / COMPUTER VISION</span><span class="art-word">Fashion-MNIST</span></div>
+            <div class="project-body">
+              <p class="project-kicker">Notebook · Deep learning practice</p>
+              <h3>Computer Vision — Fashion-MNIST</h3>
+              <p>A computer-vision learning notebook using the Fashion-MNIST dataset, included in the portfolio repository as practical work with image data and a neural-network workflow.</p>
+              <div class="project-tags"><span class="project-tag">Python</span><span class="project-tag">TensorFlow / Keras</span><span class="project-tag">Computer vision</span><span class="project-tag">Jupyter</span></div>
+              <div class="project-links"><a href="https://github.com/kumarimadhana664-create/Portfolio/blob/main/Lab2-Computer-Vision.ipynb" target="_blank" rel="noopener noreferrer">View notebook ↗</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-        <li>
-            <a href="#focus">Skills</a>
-        </li>
+    <section class="section" id="journey">
+      <div class="container">
+        <div class="section-head">
+          <div><p class="section-number">04 / Journey</p><h2 class="section-title">Learning in progress.</h2></div>
+          <p class="section-intro">Building a strong foundation through coursework, projects, technical communities and continuous practice.</p>
+        </div>
+        <div class="journey-grid">
+          <article class="journey-card"><p class="mono">Education</p><h3>B.Tech — Artificial Intelligence & Data Science</h3><p>Sri Manakula Vinayagar Engineering College · Currently pursuing second year.</p></article>
+          <article class="journey-card"><p class="mono">Technical community</p><h3>AWS community participation</h3><p>Taking part in AWS community learning activities and technical webinars/bootcamp sessions.</p></article>
+          <article class="journey-card wide"><p class="mono">Current learning direction</p><h3>AI engineering · Machine learning · Cloud · AI + semiconductors</h3><p>Strengthening Python and ML fundamentals while exploring end-to-end AI applications, cloud technologies and emerging computing platforms.</p></article>
+        </div>
+      </div>
+    </section>
 
-        <li>
-            <a href="#projects">Projects</a>
-        </li>
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-panel">
+          <div>
+            <p class="section-number">05 / Contact</p>
+            <h2>Have an idea worth building?</h2>
+            <p>I'm interested in learning, collaborating and contributing to meaningful technology projects. Feel free to connect.</p>
+          </div>
+          <div class="contact-actions">
+            <a class="button button-primary" href="mailto:kumarimadhana664@gmail.com">Email Harini ↗</a>
+            <a class="button button-ghost" href="https://www.linkedin.com/in/harini-rajendiran-808896385/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a class="button button-ghost" href="https://github.com/kumarimadhana664-create" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-        <li>
-            <a href="#education">Journey</a>
-        </li>
-
-        <li>
-            <a href="#contact">Contact</a>
-        </li>
-
-    </ul>
-
-</div>
-
-</nav>
-
-
-<!-- ========================================================
-     HERO
-======================================================== -->
-
-<header class="hero">
-
-<div class="container hero-grid">
-
-
-<div>
-
-    <div class="badge">
-
-        <span class="status-dot"></span>
-
-        Open to learning & opportunities
-
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year">2026</span> Harini Rajendiran. Built with care.</span>
+      <span class="footer-note">Artificial Intelligence · Data Science · Web</span>
     </div>
-
-
-    <h1>
-
-        Building ideas with
-
-        <span class="gradient-text">
-            AI & code.
-        </span>
-
-    </h1>
-
-
-    <p class="hero-description">
-
-        I'm Harini Rajendiran, a B.Tech Artificial Intelligence &
-        Data Science student who enjoys turning ideas into useful
-        digital products — from machine learning applications to
-        interactive websites and AI automation.
-
-    </p>
-
-
-    <div class="hero-buttons">
-
-        <a
-            href="#projects"
-            class="btn btn-primary"
-        >
-            Explore my work →
-        </a>
-
-
-        <a
-            href="https://github.com/kumarimadhana664-create"
-            target="_blank"
-            rel="noopener"
-            class="btn btn-outline"
-        >
-            GitHub ↗
-        </a>
-
-    </div>
-
-</div>
-
-
-<!-- CODE CARD -->
-
-<div class="hero-card">
-
-<div class="code-window">
-
-    <div class="window-top">
-
-        <span class="window-dot"></span>
-        <span class="window-dot"></span>
-        <span class="window-dot"></span>
-
-    </div>
-
-
-    <div class="code-line">
-
-        <span class="code-purple">const</span>
-        developer = {
-
-    </div>
-
-
-    <div class="code-line">
-
-        &nbsp;&nbsp;name:
-        <span class="code-green">
-            "Harini"
-        </span>,
-
-    </div>
-
-
-    <div class="code-line">
-
-        &nbsp;&nbsp;field:
-        <span class="code-blue">
-            "AI & Data Science"
-        </span>,
-
-    </div>
-
-
-    <div class="code-line">
-
-        &nbsp;&nbsp;build:
-        <span class="code-orange">
-            ["AI", "ML", "Web"]
-        </span>
-
-    </div>
-
-
-    <div class="code-line">
-
-        };
-
-    </div>
-
-
-    <div class="code-line">
-
-        <span class="code-purple">
-            developer
-        </span>.create();
-
-    </div>
-
-</div>
-
-</div>
-
-
-</div>
-
-</header>
-
-
-<!-- ========================================================
-     ABOUT
-======================================================== -->
-
-<section id="about">
-
-<div class="container">
-
-
-<div class="section-label">
-    01 — About
-</div>
-
-
-<div class="about-grid">
-
-
-<div class="reveal">
-
-    <h2 class="section-title">
-        Curious by nature.
-        <br>
-        Builder by choice.
-    </h2>
-
-</div>
-
-
-<div class="about-text reveal">
-
-    <p>
-
-        I'm a second-year B.Tech Artificial Intelligence &
-        Data Science student based in Puducherry, India.
-
-        I enjoy combining programming, data and design to
-        create projects that solve practical problems.
-
-    </p>
-
-
-    <p class="about-highlight">
-
-        My current interests include AI engineering,
-        machine learning, automation, web development,
-        and the intersection of AI with emerging hardware.
-
-    </p>
-
-</div>
-
-
-</div>
-
-
-<!-- SKILLS -->
-
-<div
-    class="skills reveal"
-    style="margin-top:50px;"
->
-
-    <span class="skill">Python</span>
-    <span class="skill">JavaScript</span>
-    <span class="skill">HTML</span>
-    <span class="skill">CSS</span>
-    <span class="skill">Flask</span>
-    <span class="skill">SQL</span>
-    <span class="skill">Pandas</span>
-    <span class="skill">NumPy</span>
-    <span class="skill">Scikit-learn</span>
-    <span class="skill">Machine Learning</span>
-    <span class="skill">AI Agents</span>
-    <span class="skill">Make Automation</span>
-    <span class="skill">GitHub</span>
-
-</div>
-
-
-</div>
-
-</section>
-
-
-<!-- ========================================================
-     FOCUS
-======================================================== -->
-
-<section id="focus">
-
-<div class="container">
-
-
-<div class="section-label">
-    02 — What I do
-</div>
-
-
-<h2 class="section-title">
-    Areas I'm exploring
-</h2>
-
-
-<p class="section-description">
-    A combination of software development, data and
-    artificial intelligence.
-</p>
-
-
-<div class="focus-grid">
-
-
-<!-- CARD 1 -->
-
-<div class="focus-card reveal">
-
-    <div class="focus-number">
-        01
-    </div>
-
-    <div class="focus-icon">
-        🌐
-    </div>
-
-    <h3>
-        Web Development
-    </h3>
-
-    <p>
-
-        Building responsive websites and web
-        applications with clean interfaces and
-        practical functionality.
-
-    </p>
-
-    <div class="focus-tags">
-
-        <span>HTML</span>
-        <span>CSS</span>
-        <span>JavaScript</span>
-        <span>Flask</span>
-
-    </div>
-
-</div>
-
-
-<!-- CARD 2 -->
-
-<div class="focus-card reveal">
-
-    <div class="focus-number">
-        02
-    </div>
-
-    <div class="focus-icon">
-        🧠
-    </div>
-
-    <h3>
-        AI & Machine Learning
-    </h3>
-
-    <p>
-
-        Working with datasets, preprocessing,
-        machine learning models and AI-powered
-        applications.
-
-    </p>
-
-    <div class="focus-tags">
-
-        <span>Python</span>
-        <span>Scikit-learn</span>
-        <span>Pandas</span>
-        <span>ML</span>
-
-    </div>
-
-</div>
-
-
-<!-- CARD 3 -->
-
-<div class="focus-card reveal">
-
-    <div class="focus-number">
-        03
-    </div>
-
-    <div class="focus-icon">
-        ⚡
-    </div>
-
-    <h3>
-        AI Automation
-    </h3>
-
-    <p>
-
-        Exploring AI agents and automated workflows
-        that reduce repetitive work and connect
-        different tools together.
-
-    </p>
-
-    <div class="focus-tags">
-
-        <span>AI Agents</span>
-        <span>Make</span>
-        <span>Automation</span>
-
-    </div>
-
-</div>
-
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- ========================================================
-     PROJECTS
-======================================================== -->
-
-<section id="projects">
-
-<div class="container">
-
-
-<div class="section-label">
-    03 — Selected work
-</div>
-
-
-<h2 class="section-title">
-    Things I've built.
-</h2>
-
-
-<p class="section-description">
-
-    A few projects combining AI, machine learning,
-    automation and web development.
-
-</p>
-
-
-<div class="projects">
-
-
-<!-- ======================================================
-     KESSEL
-====================================================== -->
-
-<article class="project reveal">
-
-
-<div class="project-visual kessel">
-
-    <div class="project-icon">
-        ☕
-    </div>
-
-</div>
-
-
-<div class="project-content">
-
-    <div class="project-type">
-        Web Development
-    </div>
-
-
-    <h3>
-        Kessel & Finch
-    </h3>
-
-
-    <p>
-
-        A responsive landing page for a fictional
-        pour-over coffee bar. Built with a custom
-        design system, responsive layout, booking
-        interaction and smooth animations.
-
-    </p>
-
-
-    <div class="project-tags">
-
-        <span class="project-tag">
-            HTML
-        </span>
-
-        <span class="project-tag">
-            CSS
-        </span>
-
-        <span class="project-tag">
-            JavaScript
-        </span>
-
-        <span class="project-tag">
-            Responsive
-        </span>
-
-    </div>
-
-
-    <div class="project-buttons">
-
-        <a
-            href="https://kessel.onrender.com"
-            target="_blank"
-            rel="noopener"
-            class="project-button live"
-        >
-            Live Demo ↗
-        </a>
-
-
-        <a
-            href="https://github.com/kumarimadhana664-create/kessel"
-            target="_blank"
-            rel="noopener"
-            class="project-button"
-        >
-            GitHub ↗
-        </a>
-
-    </div>
-
-</div>
-
-</article>
-
-
-<!-- ======================================================
-     TOMATO FRESH
-====================================================== -->
-
-<article class="project reveal">
-
-
-<div class="project-visual tomato">
-
-    <div class="project-icon">
-        🍅
-    </div>
-
-</div>
-
-
-<div class="project-content">
-
-    <div class="project-type">
-        AI · Machine Learning · Flask
-    </div>
-
-
-    <h3>
-        TomatoFresh AI
-    </h3>
-
-
-    <p>
-
-        A machine learning web application built with
-        Python and Flask. The project uses a trained
-        ML model to make tomato freshness predictions
-        through an interactive web interface.
-
-    </p>
-
-
-    <div class="project-tags">
-
-        <span class="project-tag">
-            Python
-        </span>
-
-        <span class="project-tag">
-            Flask
-        </span>
-
-        <span class="project-tag">
-            Machine Learning
-        </span>
-
-        <span class="project-tag">
-            Scikit-learn
-        </span>
-
-        <span class="project-tag">
-            HTML/CSS
-        </span>
-
-    </div>
-
-
-    <div class="project-buttons">
-
-
-        <a
-            href="https://tomatofresh-ai-1.onrender.com"
-            target="_blank"
-            rel="noopener"
-            class="project-button live"
-        >
-            Live Demo ↗
-        </a>
-
-
-        <a
-            href="https://github.com/kumarimadhana664-create/TomatoFresh-AI"
-            target="_blank"
-            rel="noopener"
-            class="project-button"
-        >
-            GitHub ↗
-        </a>
-
-
-    </div>
-
-</div>
-
-</article>
-
-
-</div>
-
-
-<!-- PROJECT STATS -->
-
-<div class="stats reveal">
-
-    <div class="stat">
-
-        <strong>
-            2+
-        </strong>
-
-        <span>
-            Deployed projects
-        </span>
-
-    </div>
-
-
-    <div class="stat">
-
-        <strong>
-            AI + Web
-        </strong>
-
-        <span>
-            Main project focus
-        </span>
-
-    </div>
-
-
-    <div class="stat">
-
-        <strong>
-            B.Tech
-        </strong>
-
-        <span>
-            AI & Data Science
-        </span>
-
-    </div>
-
-</div>
-
-
-</div>
-
-</section>
-
-
-<!-- ========================================================
-     EDUCATION
-======================================================== -->
-
-<section id="education">
-
-<div class="container">
-
-
-<div class="section-label">
-    04 — Journey
-</div>
-
-
-<h2 class="section-title">
-    Learning & building.
-</h2>
-
-
-<div class="timeline">
-
-
-<div class="timeline-item reveal">
-
-    <div class="timeline-date">
-        2023 — Present
-    </div>
-
-    <h3>
-        B.Tech — Artificial Intelligence & Data Science
-    </h3>
-
-    <p>
-        Sri Manakula Vinayagar Engineering College
-    </p>
-
-</div>
-
-
-<div class="timeline-item reveal">
-
-    <div class="timeline-date">
-        Current Focus
-    </div>
-
-    <h3>
-        AI Engineering & Machine Learning
-    </h3>
-
-    <p>
-        Building practical AI applications,
-        machine learning projects and automation workflows.
-    </p>
-
-</div>
-
-
-<div class="timeline-item reveal">
-
-    <div class="timeline-date">
-        Exploring
-    </div>
-
-    <h3>
-        AI + Semiconductor
-    </h3>
-
-    <p>
-        Exploring the intersection of artificial
-        intelligence, efficient computing and
-        semiconductor technology.
-    </p>
-
-</div>
-
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- ========================================================
-     CONTACT
-======================================================== -->
-
-<section id="contact" class="contact">
-
-<div class="container">
-
-
-<div class="section-label">
-    05 — Contact
-</div>
-
-
-<h2 class="section-title">
-    Let's build something useful.
-</h2>
-
-
-<p class="section-description">
-
-    I'm always interested in learning, collaborating
-    and working on interesting technology projects.
-
-</p>
-
-
-<div class="contact-buttons">
-
-
-<a
-    href="mailto:kumarimadhana664@gmail.com"
-    class="btn btn-primary"
->
-    Email me →
-</a>
-
-
-<a
-    href="https://github.com/kumarimadhana664-create"
-    target="_blank"
-    rel="noopener"
-    class="btn btn-outline"
->
-    GitHub ↗
-</a>
-
-
-<!-- Replace # with your actual LinkedIn URL -->
-
-<a
-    href="#"
-    class="btn btn-outline"
->
-    LinkedIn ↗
-</a>
-
-
-</div>
-
-</div>
-
-</section>
-
-
-<!-- ========================================================
-     FOOTER
-======================================================== -->
-
-<footer>
-
-<div class="container footer-inner">
-
-    <span>
-        © 2026 Harini Rajendiran
-    </span>
-
-    <span>
-        Built with HTML, CSS & JavaScript
-    </span>
-
-</div>
-
-</footer>
-
-
-<!-- ========================================================
-     JAVASCRIPT
-======================================================== -->
-
-<script>
-
-/* =========================================================
-   SCROLL PROGRESS
-========================================================= */
-
-const progress =
-    document.getElementById("progress");
-
-function updateProgress(){
-
-    const scrollTop =
-        document.documentElement.scrollTop;
-
-    const scrollHeight =
-        document.documentElement.scrollHeight -
-        document.documentElement.clientHeight;
-
-    const percentage =
-        (scrollTop / scrollHeight) * 100;
-
-    progress.style.width =
-        percentage + "%";
-}
-
-window.addEventListener(
-    "scroll",
-    updateProgress,
-    {passive:true}
-);
-
-updateProgress();
-
-
-/* =========================================================
-   REVEAL ANIMATIONS
-========================================================= */
-
-const observer =
-    new IntersectionObserver(
-        entries => {
-
-            entries.forEach(entry => {
-
-                if(entry.isIntersecting){
-
-                    entry.target.classList.add("show");
-
-                    observer.unobserve(
-                        entry.target
-                    );
-
-                }
-
-            });
-
-        },
-        {
-            threshold:.12
-        }
-    );
-
-
-document
-    .querySelectorAll(".reveal")
-    .forEach(element => {
-
-        observer.observe(element);
-
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.textContent = isOpen ? "Close" : "Menu";
     });
 
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "Menu";
+      });
+    });
 
-/* =========================================================
-   NAV ACTIVE EFFECT
-========================================================= */
+    document.getElementById("year").textContent = new Date().getFullYear();
 
-const sections =
-    document.querySelectorAll(
-        "section"
-    );
-
-const navLinks =
-    document.querySelectorAll(
-        ".nav-links a"
-    );
-
-
-window.addEventListener(
-    "scroll",
-    () => {
-
-        let current = "";
-
-        sections.forEach(section => {
-
-            const sectionTop =
-                section.offsetTop - 120;
-
-            if(
-                window.scrollY >=
-                sectionTop
-            ){
-
-                current =
-                    section.getAttribute("id");
-
-            }
-
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
         });
+      }, { threshold: 0.12 });
 
-
-        navLinks.forEach(link => {
-
-            link.style.color =
-                link.getAttribute("href")
-                === "#" + current
-                ? "#54e1b2"
-                : "";
-
-        });
-
+      document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+    } else {
+      document.querySelectorAll(".reveal").forEach((element) => element.classList.add("visible"));
     }
-);
-
-</script>
-
-
+  </script>
 </body>
 </html>
