@@ -390,6 +390,108 @@
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
       .reveal { opacity: 1; transform: none; }
     }
+  
+    /* Editorial portfolio finish: richer visual hierarchy and project previews */
+    :root { --max: 1240px; }
+    body { background: #080d19; font-family: "Plus Jakarta Sans", sans-serif; }
+    .container { width: min(var(--max), calc(100% - 72px)); }
+    .site-header { border-bottom: 1px solid rgba(194,211,255,.12); }
+    .nav { min-height: 84px; }
+    .brand { font-size: 1.28rem; letter-spacing: -.075em; }
+    .nav-links a { font-size: .94rem; font-weight: 600; }
+    .nav-cta { padding: 10px 18px; }
+    .hero { min-height: 760px; padding: 128px 0 120px; }
+    .hero-grid { grid-template-columns: minmax(0,1.12fr) minmax(340px,.88fr); gap: clamp(50px,7vw,100px); }
+    .eyebrow { font-size: .78rem; letter-spacing: .15em; }
+    .availability { font-size: .94rem; }
+    h1 { font-size: clamp(4.2rem,7.6vw,7.7rem); line-height: .99; }
+    .hero-copy { font-size: 1.17rem; line-height: 1.95; max-width: 690px; }
+    .button { min-height: 52px; padding: 14px 22px; font-size: .96rem; }
+    .hero-aside { padding: 38px; border-radius: 28px; min-height: 390px; }
+    .monogram { width: 104px; height: 104px; font-size: 2.7rem; border-radius: 30px; }
+    .aside-name { font-size: 1.5rem; }
+    .aside-role { font-size: 1rem; line-height: 1.7; }
+    .aside-meta { font-size: .94rem; padding: 10px 0; }
+    .section { padding: 126px 0; }
+    .section-head { margin-bottom: 62px; }
+    .section-number { font-size: .78rem; }
+    .section-title { font-size: clamp(2.8rem,4.8vw,4.5rem); line-height: 1.08; }
+    .section-intro { font-size: 1.08rem; line-height: 1.9; max-width: 480px; }
+    .about-grid { gap: clamp(50px,8vw,110px); }
+    .about-heading { font-size: clamp(1.9rem,2.7vw,2.55rem); line-height: 1.42; }
+    .about-text { font-size: 1.08rem; line-height: 2; }
+    .skill-groups { gap: 18px; }
+    .skill-card { padding: 28px; border-radius: 20px; }
+    .skill-card h3 { font-size: 1.08rem; }
+    .skill { font-size: .86rem; padding: 7px 12px; }
+    .projects-grid { gap: 26px; }
+    .project-card { border-radius: 24px; }
+    .project-art { min-height: 250px; padding: 28px; align-items: end; }
+    .art-index { font-size: .72rem; }
+    .art-word { font-size: clamp(1.8rem,2.7vw,2.5rem); }
+    .project-body { padding: 32px; }
+    .project-kicker { font-size: .75rem; }
+    .project-body h3 { font-size: 1.62rem; margin-bottom: 14px; }
+    .project-body p { font-size: 1rem; line-height: 1.9; }
+    .project-tag { font-size: .78rem; padding: 6px 11px; }
+    .project-links a { font-size: .94rem; }
+    .mini-window {
+      position: absolute; z-index: 2; top: 22px; right: 26px; width: 54%; max-width: 300px;
+      min-height: 148px; padding: 0 0 14px; overflow: hidden; border-radius: 12px;
+      background: rgba(12,18,30,.78); border: 1px solid rgba(255,255,255,.25);
+      box-shadow: 0 18px 45px rgba(0,0,0,.3); transform: rotate(2deg);
+      backdrop-filter: blur(12px); transition: transform .35s ease, box-shadow .35s ease;
+    }
+    .project-card:hover .mini-window { transform: translateY(-5px) rotate(0deg) scale(1.025); box-shadow: 0 24px 55px rgba(0,0,0,.4); }
+    .mini-top { height: 27px; display:flex; align-items:center; gap:5px; padding:0 9px; background:rgba(255,255,255,.08); border-bottom:1px solid rgba(255,255,255,.12); }
+    .mini-top i { width:5px; height:5px; border-radius:50%; background:rgba(255,255,255,.55); }
+    .mini-top span { margin-left:auto; font: 6px "DM Mono",monospace; letter-spacing:.1em; color:rgba(255,255,255,.72); }
+    .mini-content { padding:13px 15px 2px; display:flex; flex-direction:column; align-items:flex-start; }
+    .mini-content small { color:rgba(255,255,255,.62); font: 6px "DM Mono",monospace; letter-spacing:.13em; margin-bottom:7px; }
+    .mini-content b { color:#fff; font:600 clamp(13px,1.6vw,19px)/1.12 "Manrope",sans-serif; letter-spacing:-.06em; }
+    .mini-cta { margin-top:10px; color:#d4e4ff; font:7px "DM Mono",monospace; letter-spacing:.1em; border-bottom:1px solid rgba(212,228,255,.5); padding-bottom:3px; }
+    .fashion-window { background:linear-gradient(145deg,rgba(89,46,69,.94),rgba(28,23,39,.92)); }
+    .tomato-window { background:linear-gradient(145deg,rgba(99,53,47,.96),rgba(28,25,39,.94)); }
+    .board-window { background:linear-gradient(145deg,rgba(45,68,104,.96),rgba(20,27,48,.94)); }
+    .kessel-window { background:linear-gradient(145deg,rgba(100,79,51,.96),rgba(35,30,29,.94)); }
+    .vision-window { background:linear-gradient(145deg,rgba(77,67,128,.96),rgba(28,26,52,.94)); }
+    .mini-bars { display:flex; align-items:end; gap:5px; height:24px; margin-top:10px; }
+    .mini-bars i { display:block; width:12px; border-radius:3px 3px 0 0; background:linear-gradient(#b8d5ff,#8b8cff); }
+    .mini-bars i:nth-child(1){height:35%}.mini-bars i:nth-child(2){height:75%}.mini-bars i:nth-child(3){height:52%}.mini-bars i:nth-child(4){height:95%}.mini-bars i:nth-child(5){height:65%}
+    .mini-chips { display:flex; gap:5px; margin-top:11px; }
+    .mini-chips i { font:6px "DM Mono",monospace; font-style:normal; color:#d8e4ff; border:1px solid rgba(216,228,255,.35); border-radius:20px; padding:4px 6px; }
+    .mini-grid { display:grid; grid-template-columns:repeat(9,7px); gap:3px; margin-top:9px; }
+    .mini-grid i { height:7px; border-radius:2px; background:rgba(213,194,255,.7); }
+    .mini-grid i:nth-child(3n){opacity:.35}.mini-grid i:nth-child(2n){opacity:.65}
+    .journey-card { padding:32px; border-radius:20px; }
+    .journey-card h3 { font-size:1.28rem; line-height:1.5; }
+    .journey-card p { font-size:1rem; line-height:1.85; }
+    .contact-panel { padding:clamp(38px,6vw,76px); border-radius:28px; }
+    .contact-panel h2 { font-size:clamp(2.8rem,5vw,4.8rem); }
+    .contact-panel p { font-size:1.08rem; line-height:1.9; }
+    footer { font-size:.9rem; }
+    @media(max-width:900px) {
+      .hero-grid { grid-template-columns:1fr; }
+      .hero-aside { max-width:560px; }
+      .project-art { min-height:230px; }
+    }
+    @media(max-width:650px) {
+      .container { width:calc(100% - 38px); }
+      .hero { min-height:0; padding:82px 0 90px; }
+      h1 { font-size:clamp(3.35rem,14.8vw,5rem); }
+      .hero-copy { font-size:1.04rem; }
+      .section { padding:86px 0; }
+      .section-head { display:block; margin-bottom:38px; }
+      .section-intro { margin-top:18px; font-size:1rem; }
+      .project-art { min-height:205px; }
+      .mini-window { top:17px; right:17px; width:57%; min-height:135px; }
+      .project-body { padding:25px; }
+      .contact-panel { padding:30px 24px; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .mini-window { transition:none; }
+    }
+
   </style>
 </head>
 <body>
@@ -478,7 +580,7 @@
         </div>
         <div class="projects-grid">
           <article class="project-card reveal">
-            <div class="project-art art-playbook"><span class="art-index">01 / DIGITAL PRODUCT</span><span class="art-word">AI Playbook</span></div>
+            <div class="project-art art-playbook"><span class="art-index">01 / DIGITAL PRODUCT</span><span class="art-word">AI Playbook</span><div class="mini-window"><div class="mini-top"><i></i><i></i><i></i><span>STUDENT AI PLAYBOOK</span></div><div class="mini-content"><b>Learn AI.<br>Build your future.</b><small>STUDENT EDITION</small><div class="mini-cta">EXPLORE EBOOK ↗</div></div></div></div>
             <div class="project-body">
               <p class="project-kicker">Digital product · Full-stack web</p>
               <h3>Student AI Playbook</h3>
@@ -490,7 +592,7 @@
           </article>
 
           <article class="project-card reveal">
-            <div class="project-art art-fashion"><span class="art-index">02 / E-COMMERCE</span><span class="art-word">Fashion.co</span></div>
+            <div class="project-art art-fashion"><span class="art-index">02 / E-COMMERCE</span><span class="art-word">Fashion.co</span><div class="mini-window fashion-window"><div class="mini-top"><i></i><i></i><i></i><span>FASHION.CO</span></div><div class="mini-content"><small>THE NEW COLLECTION</small><b>Everyday,<br>redefined.</b><div class="mini-cta">DISCOVER ↗</div></div></div></div>
             <div class="project-body">
               <p class="project-kicker">Web application · E-commerce</p>
               <h3>Fashion.co</h3>
@@ -501,7 +603,7 @@
           </article>
 
           <article class="project-card reveal">
-            <div class="project-art art-tomato"><span class="art-index">03 / MACHINE LEARNING</span><span class="art-word">TomatoFresh AI</span></div>
+            <div class="project-art art-tomato"><span class="art-index">03 / MACHINE LEARNING</span><span class="art-word">TomatoFresh AI</span><div class="mini-window tomato-window"><div class="mini-top"><i></i><i></i><i></i><span>TOMATOFRESH AI</span></div><div class="mini-content"><small>FRESHNESS ANALYSIS</small><b>Prediction<br>dashboard</b><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i></div></div></div></div>
             <div class="project-body">
               <p class="project-kicker">AI · Machine learning · Prediction</p>
               <h3>TomatoFresh AI</h3>
@@ -513,7 +615,7 @@
           </article>
 
           <article class="project-card reveal">
-            <div class="project-art art-board"><span class="art-index">04 / MULTI-AGENT AI</span><span class="art-word">BoardMind AI</span></div>
+            <div class="project-art art-board"><span class="art-index">04 / MULTI-AGENT AI</span><span class="art-word">BoardMind AI</span><div class="mini-window board-window"><div class="mini-top"><i></i><i></i><i></i><span>BOARDMIND AI</span></div><div class="mini-content"><small>EXECUTIVE INSIGHTS</small><b>One question.<br>Many perspectives.</b><div class="mini-chips"><i>CEO</i><i>CFO</i><i>HR</i></div></div></div></div>
             <div class="project-body">
               <p class="project-kicker">AI application · Decision support</p>
               <h3>BoardMind AI</h3>
@@ -525,7 +627,7 @@
           </article>
 
           <article class="project-card reveal">
-            <div class="project-art art-kessel"><span class="art-index">05 / FRONTEND DESIGN</span><span class="art-word">Kessel & Finch</span></div>
+            <div class="project-art art-kessel"><span class="art-index">05 / FRONTEND DESIGN</span><span class="art-word">Kessel & Finch</span><div class="mini-window kessel-window"><div class="mini-top"><i></i><i></i><i></i><span>KESSEL & FINCH</span></div><div class="mini-content"><small>SPECIALTY COFFEE</small><b>Slow coffee.<br>Good moments.</b><div class="mini-cta">OUR BREW ↗</div></div></div></div>
             <div class="project-body">
               <p class="project-kicker">Website concept · Frontend</p>
               <h3>Kessel & Finch</h3>
@@ -536,7 +638,7 @@
           </article>
 
           <article class="project-card reveal">
-            <div class="project-art art-vision"><span class="art-index">06 / COMPUTER VISION</span><span class="art-word">Fashion-MNIST</span></div>
+            <div class="project-art art-vision"><span class="art-index">06 / COMPUTER VISION</span><span class="art-word">Fashion-MNIST</span><div class="mini-window vision-window"><div class="mini-top"><i></i><i></i><i></i><span>FASHION-MNIST</span></div><div class="mini-content"><small>COMPUTER VISION</small><b>Image<br>classification</b><div class="mini-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></div>
             <div class="project-body">
               <p class="project-kicker">Notebook · Deep learning practice</p>
               <h3>Computer Vision — Fashion-MNIST</h3>
