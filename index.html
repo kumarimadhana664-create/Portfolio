@@ -492,6 +492,45 @@
       .mini-window { transition:none; }
     }
 
+  
+    /* Final viewport-width and alignment fix */
+    html, body {
+      width: 100%;
+      min-width: 100%;
+      max-width: 100%;
+      margin: 0;
+    }
+    .topline, .site-header, main, footer {
+      width: 100%;
+      max-width: none;
+    }
+    .container {
+      width: min(1240px, calc(100% - 48px));
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-grid {
+      width: 100%;
+      grid-template-columns: minmax(0, 1.12fr) minmax(300px, .88fr);
+      gap: clamp(28px, 5vw, 64px);
+    }
+    .hero-grid > div, .hero-aside { min-width: 0; }
+    .section-head, .about-grid, .skill-groups, .projects-grid, .journey-grid {
+      width: 100%;
+    }
+    @media (max-width: 1000px) {
+      .container { width: calc(100% - 40px); }
+      .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 38px; }
+      .hero-aside { width: 100%; max-width: none; }
+    }
+    @media (max-width: 650px) {
+      .container { width: calc(100% - 32px); }
+      .hero { padding-left: 0; padding-right: 0; }
+      .hero-grid { gap: 30px; }
+      .hero-aside { padding: 25px; }
+      .section { padding-left: 0; padding-right: 0; }
+    }
+
   </style>
 </head>
 <body>
