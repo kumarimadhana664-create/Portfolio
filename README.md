@@ -1,70 +1,62 @@
-# Harini Rajendiran — Developer Portfolio
+# Harini Rajendiran — Portfolio
 
-**A personal portfolio website highlighting my learning journey, technical interests, and selected projects.**
+**B.Tech Artificial Intelligence & Data Science student | Aspiring AI Engineer**
 
-<https://portfolio-6nvx.onrender.com>
+🌐 **Live portfolio:** https://portfolio-6nvx.onrender.com
 
-## About Me
+A personal portfolio presenting my education, technical interests and selected projects across AI, machine learning, digital products and web development.
 
-I am **Harini Rajendiran**, a second-year B.Tech student in **Artificial Intelligence and Data Science** at **Sri Manakula Vinayagar Engineering College**.
+## About
 
-I am interested in Artificial Intelligence, Machine Learning, AI engineering, and building useful web applications. I enjoy learning by developing projects and experimenting with practical technologies.
+I'm a second-year B.Tech Artificial Intelligence and Data Science student at **Sri Manakula Vinayagar Engineering College, Puducherry, India**. I enjoy learning through practical development and building applications that combine programming, data, AI and design.
 
-## About This Portfolio
+My project experience includes individual and team-based work.
 
-The website introduces my background, areas of interest, selected projects, education, and contact section. It is designed as a responsive, single-page portfolio.
+## Selected Projects
 
-### Sections
-
-- Introduction and profile
-- About me
-- Areas of interest: web development, AI and machine learning, and AI automation
-- Selected projects
-- Education and learning goals
-- Contact section
-
-## Featured Projects
-
-| Project | Description | Live Demo |
+| Project | Overview | Links |
 |---|---|---|
-| TomatoFresh AI | Machine-learning prototype that estimates tomato freshness from storage and quality parameters. | [Open project](https://tomatofresh-ai-1.onrender.com) |
-| Kessel & Finch | Editorial-style website concept for a specialty pour-over coffee bar. | [Open project](https://kessel.onrender.com) |
-| Fashion.co | Fashion e-commerce website with account, contact, and subscription workflows. | [Open project](https://fashion-co.onrender.com) |
+| **Student AI Playbook** | Digital-product storefront for a student-focused AI eBook, with preview, download and checkout-flow features. | [Live website](https://student-ai-playbook.vercel.app/) · [Source](https://github.com/kumarimadhana664-create/student-ai-playbook) |
+| **Fashion.co** | Fashion e-commerce web application with storefront pages, account workflows, contact and newsletter features. | [Live website](https://fashion-co.onrender.com) · [Source](https://github.com/kumarimadhana664-create/my-website) |
+| **TomatoFresh AI** | Machine-learning prototype that estimates tomato freshness using storage and quality inputs. | [Live application](https://tomatofresh-ai-1.onrender.com) · [Source](https://github.com/kumarimadhana664-create/TomatoFresh-AI) |
+| **BoardMind AI** | Multi-agent business decision-support application using executive perspectives and Ollama. | [Source](https://github.com/kumarimadhana664-create/BoardMind-AI) |
+| **Kessel & Finch** | Responsive editorial-style website concept for a specialty coffee bar. | [Live website](https://kessel.onrender.com) · [Source](https://github.com/kumarimadhana664-create/kessel) |
+| **Fashion-MNIST Computer Vision** | Practical computer-vision notebook using Python and TensorFlow/Keras. | [View notebook](https://github.com/kumarimadhana664-create/Portfolio/blob/main/Lab2-Computer-Vision.ipynb) |
 
-## Technology Stack
+## Technical Skills
 
-- HTML5
-- CSS3
-- JavaScript
-- Google Fonts
-- Responsive web design
+- **Programming:** Python, JavaScript
+- **Frontend:** HTML5, CSS3, Tailwind CSS
+- **Backend:** Flask
+- **Database:** MySQL, SQL
+- **AI & Data:** scikit-learn, Pandas, NumPy, machine learning, Ollama
+- **Tools:** Git, GitHub, Visual Studio Code, Jupyter
 
-The repository also includes a computer-vision learning notebook using Python and TensorFlow/Keras with the Fashion-MNIST dataset.
+## Education & Interests
+
+**B.Tech — Artificial Intelligence and Data Science**  
+Sri Manakula Vinayagar Engineering College, Puducherry · Second year
+
+Areas of interest: AI engineering, machine learning, AI-powered applications, cloud computing and AI + semiconductor technologies.
+
+I also participate in AWS community learning activities and technical webinar/bootcamp sessions.
+
+## Contact
+
+- **LinkedIn:** https://www.linkedin.com/in/harini-rajendiran-808896385/
+- **GitHub:** https://github.com/kumarimadhana664-create
+- **Email:** kumarimadhana664@gmail.com
+- **Location:** Puducherry, India
 
 ## Run Locally
 
-1. Clone the repository.
+This portfolio is a static website built with HTML, CSS and JavaScript.
+
+1. Clone this repository.
 2. Open `index.html` in a browser.
 
-To explore the notebook, open `Lab2-Computer-Vision.ipynb` in Jupyter Notebook, JupyterLab, or Google Colab and install the notebook's required Python libraries.
-
-## Developer
-
-**Harini Rajendiran**  
-B.Tech Artificial Intelligence & Data Science — Second Year  
-Sri Manakula Vinayagar Engineering College
-
-**Areas of interest:** AI engineering, machine learning, AI automation, and web development.
-
-- GitHub: [kumarimadhana664-create](https://github.com/kumarimadhana664-create)
-
-## Future Improvements
-
-- Add project screenshots and source-code links for each featured project.
-- Add a downloadable resume.
-- Add verified professional contact and LinkedIn links.
-- Add accessibility, performance, and mobile-browser checks.
+No build step or package installation is required.
 
 ---
 
-*This portfolio is a continuously evolving record of my learning and project work.*
+*This portfolio highlights selected work and learning in progress. Project descriptions reflect the current repository documentation; projects without a public live demo are linked to their source code.*
